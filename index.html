@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BookRinse Website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: follows helm.yt's page order: hero, intro, search-style panel, difference, type browser, why-different, media break, reviews, two-sided explainer, carousel, ways-to-work cards, numbered process, help block, FAQ, closing CTA with newsletter, footer columns. */
+:root{
+  --bg:#f3f8f9; --surface:#ffffff; --ink:#0b2236; --muted:#4d6475; --line:#d3e1e7;
+  --navy:#0a1f33; --tide:#0f4c75; --aqua:#35b6c8; --brass:#a67a30; --on-navy:#eaf4f7; --on-navy-soft:#a9c3d1;
+  --display:'Cormorant Garamond',Georgia,serif; --body:'Manrope',system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#08182a; --surface:#0e2238; --ink:#e6f1f5; --muted:#9db5c2; --line:#1d3a52;
+    --navy:#06121f; --brass:#d4a85a; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#08182a; --surface:#0e2238; --ink:#e6f1f5; --muted:#9db5c2; --line:#1d3a52;
+  --navy:#06121f; --brass:#d4a85a; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(34px,5vw,52px)}
+h3{font-size:26px}
+p{margin:0}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.sec{padding:88px 0}
+.lead{color:var(--muted);font-size:19px;max-width:60ch}
+.label{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+.head{display:flex;flex-direction:column;gap:12px;margin-bottom:44px}
+.center{text-align:center;align-items:center}
+.band{background:var(--surface);border-block:1px solid var(--line)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--navy) 92%,transparent);backdrop-filter:blur(10px);color:var(--on-navy)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:28px;font-weight:700;text-decoration:none}
+.logo svg{width:26px;height:26px}
+.links{display:flex;gap:26px;font-size:15px;font-weight:500}
+.links a{text-decoration:none;color:var(--on-navy-soft)}
+.links a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:99px;padding:14px 26px;font-weight:700;font-size:16px;cursor:pointer;text-decoration:none;background:var(--brass);color:#fff;transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.55);color:#fff}
+.btn.line{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn.sm{padding:10px 20px;font-size:14px}
+.btn.dark{background:var(--navy);color:#fff}
+@media (max-width:760px){.links{display:none}}
+
+/* 1 hero */
+.hero{background:radial-gradient(1200px 600px at 75% -10%,#17608f 0,transparent 60%),linear-gradient(180deg,var(--navy) 0,#0d3555 100%);color:var(--on-navy);position:relative;overflow:hidden;padding:96px 0 170px}
+.hero h1{font-size:clamp(46px,8vw,92px);max-width:13ch;color:#fff}
+.hero h1 em{font-style:italic;color:#e3c58a}
+.hero p.lead{color:var(--on-navy-soft);margin-top:22px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.waves{position:absolute;left:0;right:0;bottom:-2px;height:140px;pointer-events:none}
+.waves svg{position:absolute;bottom:0;left:0;width:200%;height:100%}
+.w1{opacity:.35}.w2{opacity:.55}
+@media (prefers-reduced-motion:no-preference){
+  .w1 svg{animation:drift 22s linear infinite}
+  .w2 svg{animation:drift 15s linear infinite reverse}
+  @keyframes drift{to{transform:translateX(-50%)}}
+}
+
+/* 2 intro */
+.intro{padding:72px 0 8px;text-align:center}
+.intro h2{max-width:20ch;margin:12px auto 0}
+.intro .lead{margin:18px auto 0}
+
+/* 3 panel */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 60px rgba(8,30,50,.12);padding:26px;margin:40px 0 0}
+.panel h2{font-size:30px}
+.panel .sub{color:var(--muted);font-size:15px;margin-top:4px}
+.fields{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.fields label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.fields select,.fields input{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:13px 14px;font-size:16px;letter-spacing:0;text-transform:none;font-weight:500;width:100%}
+.fields input:disabled{opacity:.55}
+.panel-foot{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:20px}
+.result{display:flex;flex-direction:column;gap:2px}
+.result .big{font-family:var(--display);font-size:44px;font-weight:700;line-height:1}
+.result .small{font-size:14px;color:var(--muted)}
+@media (max-width:860px){.fields{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.fields{grid-template-columns:1fr}}
+
+/* 4 difference */
+.ones{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.one{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:26px}
+.one b{display:block;font-family:var(--display);font-size:38px;color:var(--brass);line-height:1;margin-bottom:10px}
+.one span{color:var(--muted)}
+@media (max-width:820px){.ones{grid-template-columns:1fr}}
+
+/* 5 type browser */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:99px;padding:9px 18px;font-size:15px;font-weight:600;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tlist{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.t{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.t[hidden]{display:none}
+.t b{font-family:var(--display);font-size:24px;font-weight:600}
+.t span{color:var(--muted);font-size:15px}
+.tag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:4px 10px;background:color-mix(in srgb,var(--brass) 16%,transparent);color:var(--brass);margin-top:6px}
+@media (max-width:860px){.tlist{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.tlist{grid-template-columns:1fr}}
+
+/* 6 why different */
+.grid5{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:12px;grid-column:span 2}
+.card:nth-child(4),.card:nth-child(5){grid-column:span 3}
+.card .rule{width:38px;height:3px;background:var(--brass);border-radius:2px}
+.card p{color:var(--muted);font-size:16px}
+@media (max-width:860px){.card,.card:nth-child(4),.card:nth-child(5){grid-column:span 6}}
+
+/* 7 media break (phone demo) */
+.demo{background:linear-gradient(180deg,#0d3555,var(--navy));color:var(--on-navy);padding:88px 0;overflow:hidden}
+.demo .wrap{display:grid;grid-template-columns:1fr 340px;gap:56px;align-items:center}
+.demo h2{color:#fff}
+.demo p{color:var(--on-navy-soft);margin-top:18px;max-width:46ch}
+.phone{background:#0a1f33;border:8px solid #1c3d5a;border-radius:38px;padding:18px 16px 20px;box-shadow:0 30px 70px rgba(0,0,0,.45);color:var(--ink)}
+.screen{background:#f3f8f9;border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:10px;color:#0b2236}
+.screen h4{font-family:var(--display);font-size:24px;margin:0}
+.screen .row{display:flex;justify-content:space-between;font-size:14px;padding:7px 0;border-bottom:1px solid #d3e1e7}
+.screen .row small{display:block;color:#4d6475;font-size:12px}
+.screen .tot{display:flex;justify-content:space-between;font-family:var(--display);font-size:24px;font-weight:700;padding-top:6px}
+.screen .go{background:#1f8a4c;color:#fff;border-radius:12px;text-align:center;padding:12px;font-weight:700;font-size:15px}
+.screen .when{font-size:13px;background:#d9eef4;border-radius:10px;padding:8px 10px}
+@media (max-width:860px){.demo .wrap{grid-template-columns:1fr}.phone{max-width:340px}}
+
+/* 8 reviews */
+.empty{border:1.5px dashed var(--line);border-radius:20px;padding:44px 24px;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center;background:var(--surface)}
+.empty p{color:var(--muted);max-width:54ch}
+
+/* 9 two sided */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.side{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:32px}
+.side ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.side li{display:flex;gap:12px;color:var(--muted)}
+.side li::before{content:"";flex:0 0 8px;height:8px;margin-top:10px;border-radius:50%;background:var(--brass)}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+
+/* 10 carousel */
+.rail-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;font-size:20px;line-height:1}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 18px;margin:0 -20px;scrollbar-width:thin}
+.rcard{flex:0 0 270px;min-width:0;scroll-snap-align:start;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.rimg{height:130px;position:relative}
+.rimg svg{position:absolute;inset:0;width:100%;height:100%}
+.rbody{padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.rbody span{color:var(--muted);font-size:15px}
+.rbody button{margin-top:8px}
+
+/* 11 ways to work */
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.way{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.way .art{height:150px;position:relative}
+.way .art svg{position:absolute;inset:0;width:100%;height:100%}
+.way .body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:8px}
+.way p{color:var(--muted);font-size:16px}
+@media (max-width:860px){.ways{grid-template-columns:1fr}}
+
+/* 12 steps */
+.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:70px 1fr 150px;gap:18px;padding:26px 0;border-bottom:1px solid var(--line);align-items:center}
+.step .n{font-family:var(--display);font-size:46px;font-weight:700;color:var(--brass);line-height:1}
+.step h3{margin-bottom:6px}
+.step p{color:var(--muted);max-width:62ch}
+.sic{height:84px;border-radius:14px;background:linear-gradient(160deg,var(--tide),var(--aqua));display:grid;place-items:center}
+.sic svg{width:40px;height:40px}
+@media (max-width:620px){.step{grid-template-columns:50px 1fr}.sic{display:none}}
+
+/* pricing */
+.price{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.pcard{background:var(--navy);color:var(--on-navy);border-radius:24px;padding:36px}
+.pcard .amt{font-family:var(--display);font-size:76px;font-weight:700;line-height:1;color:#fff}
+.pcard .amt small{font-family:var(--body);font-size:18px;font-weight:500;color:var(--on-navy-soft)}
+.pcard ul{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:10px}
+.pcard li{display:flex;gap:10px}
+.pcard li::before{content:"";flex:0 0 18px;height:18px;margin-top:4px;border-radius:50%;background:var(--aqua) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.6L13 6.7' fill='none' stroke='%230a1f33' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.pnote{font-size:14px;color:var(--on-navy-soft);margin-top:14px}
+@media (max-width:820px){.price{grid-template-columns:1fr}}
+
+/* 13 help */
+.help{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:44px 28px;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center}
+.help p{color:var(--muted);max-width:52ch}
+
+/* 14 faq */
+.faq{max-width:780px;margin:0 auto}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+details[hidden]{display:none}
+summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;line-height:1;color:var(--brass);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:12px;max-width:64ch}
+.more{margin:26px auto 0;display:flex}
+
+/* 15 closing */
+.close{background:linear-gradient(180deg,#0d3555,var(--navy));color:var(--on-navy);text-align:center;padding:96px 0}
+.close h2{color:#fff;max-width:16ch;margin:0 auto}
+.close p{color:var(--on-navy-soft);margin:18px auto 30px;max-width:48ch}
+.news{display:flex;gap:10px;max-width:460px;margin:34px auto 0}
+.news input{flex:1;min-width:0;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;border-radius:99px;padding:13px 20px;font-size:16px}
+.news input::placeholder{color:var(--on-navy-soft)}
+.news-lbl{font-size:13px;margin-top:14px;color:var(--on-navy-soft)}
+
+/* 16 footer */
+footer{background:var(--navy);color:var(--on-navy-soft);padding:56px 0 30px;font-size:15px}
+.fcols{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:30px}
+.fcols h4{color:#fff;font-family:var(--body);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 14px}
+.fcols a{display:block;text-decoration:none;margin-bottom:9px}
+.fcols a:hover{color:#fff}
+.fbot{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:14px}
+@media (max-width:760px){.fcols{grid-template-columns:1fr 1fr}}
+
+
+/* ---------- scroll hero ---------- */
+.hs{height:320vh;height:320svh;position:relative;background:var(--bg)}
+.stick{position:sticky;top:68px;height:calc(100vh - 68px);height:calc(100svh - 68px);overflow:hidden;background:radial-gradient(1200px 600px at 75% -10%,#17608f 0,transparent 60%),linear-gradient(180deg,var(--navy) 0,#0d3555 100%);color:var(--on-navy)}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;will-change:transform,opacity;z-index:2}
+.scene .wrap{width:100%}
+.scene.a h1{font-size:clamp(46px,8vw,92px);max-width:13ch;color:#fff}
+.scene.a h1 em{font-style:italic;color:#e3c58a}
+.scene.a .lead{color:var(--on-navy-soft);margin-top:22px}
+.scene.b{z-index:5;opacity:0;align-items:center;text-align:center;color:var(--ink);pointer-events:none}
+.scene.b h2{max-width:18ch;color:var(--ink)}
+.scene.b .lead{margin-top:18px;text-align:center}
+.pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px}
+.pills span{padding:9px 18px;border-radius:99px;border:1.5px solid var(--line);background:var(--surface);font-weight:700;opacity:0;transform:translateY(14px) scale(.96);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i) * .1s)}
+.scene.b.show .pills span{opacity:1;transform:none}
+.stick .waves{position:absolute;left:0;right:0;bottom:-2px;height:140px;pointer-events:none;z-index:1}
+.drop{position:absolute;left:50%;top:0;width:54px;height:72px;margin-left:-27px;opacity:0;will-change:transform,opacity;z-index:3;filter:drop-shadow(0 6px 14px rgba(53,182,200,.45))}
+.ripple{position:absolute;left:50%;top:60%;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;border:3px solid var(--aqua);opacity:0;transform:scale(.2);z-index:3}
+.flood{position:absolute;left:0;right:0;bottom:0;height:100%;transform:translateY(125%);will-change:transform;pointer-events:none;z-index:4}
+.flood svg{position:absolute;left:0;top:-119px;width:200%;height:120px}
+.flood svg path{fill:var(--bg)}
+.flood i{position:absolute;inset:0;background:var(--bg)}
+.cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--on-navy-soft)}
+.bubbles{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.bubbles span{position:absolute;bottom:-60px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.07)}
+.intro{padding:0 0 8px}
+.intro .wrap>.panel{margin:0}
+
+/* ---------- motion ---------- */
+.bar{position:fixed;top:0;left:0;right:0;height:3px;background:var(--brass);transform-origin:0 50%;transform:scaleX(0);z-index:60}
+.nav{transition:box-shadow .3s ease,background .3s ease}
+.nav.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.28)}
+.card,.one,.t,.side,.rcard,.way,.help{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease,border-color .35s ease}
+.card:hover,.one:hover,.t:hover,.side:hover,.rcard:hover,.way:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(8,30,50,.14);border-color:var(--brass)}
+.chip{transition:background .25s ease,color .25s ease,transform .2s ease}
+.chip:hover{transform:translateY(-2px)}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%)}
+.logo svg{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.logo:hover svg{transform:translateY(-3px) rotate(-8deg)}
+.step{position:relative}
+.steps{position:relative}
+.steps::before,.steps::after{content:"";position:absolute;left:34px;top:0;bottom:0;width:2px;background:var(--line);z-index:0}
+.steps::after{background:var(--brass);transform-origin:top;transform:scaleY(var(--sp,0))}
+.step .n{position:relative;z-index:1;background:var(--bg);padding:2px 0;color:var(--muted);transition:color .4s ease,transform .5s cubic-bezier(.3,1.6,.5,1)}
+.band .step .n{background:var(--surface)}
+.step.on .n{color:var(--brass);transform:scale(1.18)}
+.step .sic{transition:transform .5s ease}
+.step.on .sic{transform:scale(1.04)}
+.screen .go{transition:background .4s ease}
+.screen .pi{opacity:.18;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease;transition-delay:calc(var(--k,0) * .22s)}
+.phone.play .screen .pi{opacity:1;transform:none}
+.go.done{background:#12703b}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(31,138,76,.55)}50%{box-shadow:0 0 0 12px rgba(31,138,76,0)}}
+details[open] p{animation:fadeUp .4s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(8px)}to{opacity:1;transform:none}}
+@keyframes rise{to{transform:translateY(-120vh) translateX(var(--dx,0))}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+@keyframes wordin{from{opacity:.1;transform:translateY(30px) rotate(1.5deg)}to{opacity:1;transform:none}}
+@keyframes sheen{to{transform:translateX(120%)}}
+
+@media (prefers-reduced-motion:no-preference){
+  .js .scene.a h1 .w{display:inline-block;animation:wordin .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * .08s)}
+  .fadeup{animation:fadeUp .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+  .cue svg{animation:bob 1.6s ease-in-out infinite}
+  .bubbles span{animation:rise var(--t) linear var(--dl) infinite}
+  .flood svg{animation:drift 14s linear infinite}
+  .btn:hover::after{animation:sheen .8s ease}
+  .t.popin{animation:pop .45s ease backwards;animation-delay:var(--pd,0s)}
+  .go.pulse{animation:pulse 1.3s ease infinite}
+  .js-rv .rv{opacity:.2;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--rd,0s)}
+  .js-rv .rv.in{opacity:1;transform:none}
+  .js-rv .card.rv.in:hover,.js-rv .one.rv.in:hover,.js-rv .t.rv.in:hover,.js-rv .side.rv.in:hover,.js-rv .rcard.rv.in:hover,.js-rv .way.rv.in:hover{transform:translateY(-5px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .hs{height:auto}
+  .stick{position:static;height:auto;overflow:visible;display:flex;flex-direction:column}
+  .scene{position:static;opacity:1!important;transform:none!important;filter:none!important;padding:72px 0}
+  .scene.b{background:var(--bg);pointer-events:auto}
+  .pills span{opacity:1;transform:none}
+  .drop,.ripple,.flood,.cue,.stick .waves,.bubbles{display:none}
+  .screen .pi{opacity:1;transform:none}
+}
+
+/* AI quote section */
+.ai{background:linear-gradient(180deg,var(--navy),#0d3555);color:var(--on-navy);padding:96px 0;overflow:hidden;position:relative}
+.ai .wrap{display:grid;grid-template-columns:1fr 380px;gap:56px;align-items:center}
+.ai h2{color:#fff;margin-top:14px}
+.ai .lead{color:var(--on-navy-soft);margin-top:18px}
+.ai .label{color:var(--aqua)}
+.ai ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}
+.ai li{display:flex;gap:12px;color:var(--on-navy-soft);font-size:16px}
+.ai li b{color:#fff;display:block;font-size:17px}
+.ai li i{flex:none;width:26px;height:26px;border-radius:50%;background:rgba(53,182,200,.18);color:var(--aqua);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;margin-top:2px}
+.ai .cta-row{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
+.chip{display:inline-flex;gap:8px;align-items:center;background:rgba(53,182,200,.16);border:1px solid rgba(53,182,200,.45);color:#bff0f7;border-radius:99px;padding:6px 14px;font-size:13px;font-weight:700;letter-spacing:.02em}
+.chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--aqua);box-shadow:0 0 0 0 rgba(53,182,200,.7)}
+.aic{background:#f3f8f9;color:#0b2236;border-radius:24px;padding:18px;box-shadow:0 30px 70px rgba(0,0,0,.45);position:relative}
+.aic .top{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:#4d6475}
+.aic .shots{display:flex;gap:8px;margin:12px 0}
+.aic .shot{flex:1;height:64px;border-radius:12px;background:linear-gradient(160deg,#9fb4bf,#6e8796);position:relative;overflow:hidden}
+.aic .shot::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(0deg,#5d7686,#8aa0ad)}
+.aic .shot:nth-child(2){background:linear-gradient(160deg,#b9c9a8,#8aa07a)}
+.aic .shot:nth-child(3){background:linear-gradient(160deg,#c9bda8,#a39378)}
+.aic .note{font-size:13px;background:#fff;border:1px solid #d3e1e7;border-radius:10px;padding:8px 10px;color:#4d6475}
+.aic .btn.ai-go{width:100%;margin:12px 0 4px;background:var(--tide)}
+.aic .status{font-size:12px;color:#4d6475;min-height:18px;text-align:center}
+.aic .lines{display:grid;gap:0;margin-top:6px}
+.aic .ln{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:8px 0;border-bottom:1px solid #d3e1e7}
+.aic .ln small{display:block;color:#4d6475;font-size:12px}
+.aic .ln em{font-style:normal;font-size:11px;font-weight:700;color:#0f4c75;background:#d9eef4;border-radius:99px;padding:2px 8px;margin-left:6px;white-space:nowrap}
+.aic .tot{display:flex;justify-content:space-between;font-family:var(--display);font-size:24px;font-weight:700;padding-top:8px}
+.aic .rev{font-size:12px;color:#4d6475;text-align:center;margin-top:6px}
+.aic .sk{height:12px;border-radius:6px;background:#dbe7ec;margin:10px 0;width:80%}
+@media (max-width:860px){.ai .wrap{grid-template-columns:1fr}.aic{max-width:400px}}
+@media (prefers-reduced-motion:no-preference){
+  .chip::before{animation:chipping 1.8s ease infinite}
+  @keyframes chipping{0%{box-shadow:0 0 0 0 rgba(53,182,200,.7)}100%{box-shadow:0 0 0 10px rgba(53,182,200,0)}}
+  .aic .ln,.aic .tot,.aic .rev{opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease}
+  .aic.s3 .ln.on,.aic.s3 .tot.on,.aic.s3 .rev.on{opacity:1;transform:none}
+  .aic .sk{display:none;background:linear-gradient(90deg,#dbe7ec 25%,#f1f7f9 50%,#dbe7ec 75%);background-size:200% 100%;animation:shim 1.1s linear infinite}
+  .aic.s2 .sk{display:block}
+  .aic.s2 .btn.ai-go{filter:saturate(.6)}
+  @keyframes shim{to{background-position:-200% 0}}
+  .aic .shot{transition:transform .5s ease}
+  .aic.s1 .shot{transform:scale(1.04)}
+}
+@media (prefers-reduced-motion:reduce){.aic .sk{display:none}}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:14px 22px;border-radius:14px;font-weight:600;font-size:15px;z-index:50;max-width:92%;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.toast[hidden]{display:none}
+</style>
+</head>
+<body>
+<div class="bar" id="bar" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="BookRinse home">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2C13 2 5 11 5 16.5a8 8 0 0016 0C21 11 13 2 13 2z" fill="#35b6c8"/><path d="M9.5 16.5a3.5 3.5 0 003.5 3.5" fill="none" stroke="#0a1f33" stroke-width="1.8" stroke-linecap="round"/></svg>
+      BookRinse
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#ai">AI quotes</a>
+      <a href="#difference">Why BookRinse</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="btn sm" data-early>Early access</button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- 1. scroll hero -->
+<section class="hs" id="hs">
+  <div class="stick" id="stick">
+    <div class="bubbles" id="bub1" aria-hidden="true"></div>
+    <div class="waves" id="waves" aria-hidden="true">
+      <div class="w1"><svg viewBox="0 0 2400 150" preserveAspectRatio="none"><path d="M0 70 C150 20 350 120 600 70 S1050 20 1200 70 C1350 20 1550 120 1800 70 S2250 20 2400 70 V150 H0Z" fill="#35b6c8"/></svg></div>
+      <div class="w2"><svg viewBox="0 0 2400 150" preserveAspectRatio="none"><path d="M0 95 C200 55 400 135 600 95 S1000 55 1200 95 C1400 55 1600 135 1800 95 S2200 55 2400 95 V150 H0Z" fill="#17608f"/></svg></div>
+    </div>
+    <div class="scene a" id="sceneA">
+      <div class="wrap">
+        <a class="chip fadeup" href="#ai" style="--d:.2s;text-decoration:none;margin-bottom:18px">New: AI quote drafts from photos</a>
+        <h1 id="h1">Quotes, bookings and payments for <em>one-person</em> crews.</h1>
+        <p class="lead fadeup" style="--d:.55s">Customers request a job, approve your quote, and pay online, all from a single link. Built for solo pressure washers, lawn pros and cleaners.</p>
+        <div class="cta-row fadeup" style="--d:.7s">
+          <button class="btn" data-early>Create your link</button>
+          <a class="btn ghost" href="#how">Explore</a>
+        </div>
+      </div>
+    </div>
+    <svg class="drop" id="drop" viewBox="0 0 54 72" aria-hidden="true"><defs><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fe0ee"/><stop offset="1" stop-color="#1f93b0"/></linearGradient></defs><path d="M27 2C27 2 4 30 4 47a23 23 0 0046 0C50 30 27 2 27 2z" fill="url(#dg)"/><path d="M16 46a11 11 0 0011 11" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="3" stroke-linecap="round"/></svg>
+    <div class="ripple" id="ripple" aria-hidden="true"></div>
+    <div class="flood" id="flood" aria-hidden="true"><svg viewBox="0 0 2400 120" preserveAspectRatio="none" id="floodwave"><path d="M0 70 C200 20 400 110 600 70 S1000 20 1200 70 C1400 20 1600 110 1800 70 S2200 20 2400 70 V120 H0Z"/></svg><i></i></div>
+    <div class="scene b" id="sceneB">
+      <div class="wrap" style="display:flex;flex-direction:column;align-items:center">
+        <p class="label">Introducing BookRinse</p>
+        <h2 style="margin-top:12px">Your simple back office for solo crews.</h2>
+        <p class="lead">Most field service software assumes dispatch boards, crews and office staff. BookRinse keeps only what one person uses every day.</p>
+        <div class="pills"><span style="--i:0">One link</span><span style="--i:1">One calendar</span><span style="--i:2">One invoice</span><span style="--i:3">AI quote drafts</span></div>
+      </div>
+    </div>
+    <div class="cue" id="cue" aria-hidden="true"><span>Scroll</span><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+</section>
+
+<!-- 2. panel intro -->
+<section class="intro">
+  <div class="wrap">
+<!-- 3. search-style panel -->
+    <section class="panel" aria-labelledby="qh" style="text-align:left">
+      <h2 id="qh">Try an instant estimate</h2>
+      <p class="sub">This is how your customers would see a price before they request a visit. The rates here are examples; you set your own.</p>
+      <div class="fields">
+        <label for="svc">Service
+          <select id="svc">
+            <option value="drive">Driveway and walkways</option>
+            <option value="house">House soft wash</option>
+            <option value="deck">Deck or patio</option>
+            <option value="roof">Roof soft wash</option>
+            <option value="gutter">Gutter brightening</option>
+          </select>
+        </label>
+        <label for="size">Size (sq ft)
+          <input id="size" type="number" inputmode="numeric" min="0" value="900">
+        </label>
+        <label for="day">Preferred day
+          <select id="day"></select>
+        </label>
+        <label for="zip">ZIP code
+          <input id="zip" type="text" inputmode="numeric" maxlength="5" placeholder="77406" autocomplete="postal-code">
+        </label>
+      </div>
+      <div class="panel-foot">
+        <div class="result" aria-live="polite">
+          <span class="big" id="est">$198</span>
+          <span class="small" id="estnote">900 sq ft at $0.22 per sq ft</span>
+        </div>
+        <button class="btn dark" data-early>Request this quote</button>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- AI quotes -->
+<section class="ai" id="ai">
+  <div class="wrap">
+    <div>
+      <span class="chip">AI quote drafts</span>
+      <h2>Photos in. Draft quote out.</h2>
+      <p class="lead">When a customer sends photos and a few notes, BookRinse reads them and drafts the quote from your own price list. You get a starting point in seconds instead of typing it out after a long day.</p>
+      <ul>
+        <li><i>1</i><span><b>Uses your prices only</b>It picks lines from your price list and estimates the sizes. It does not invent rates.</span></li>
+        <li><i>2</i><span><b>Flags what it is unsure about</b>Each line shows how confident the draft is, so you know what to double check.</span></li>
+        <li><i>3</i><span><b>You stay in control</b>Edit any line, then send. Nothing goes to a customer until you approve it.</span></li>
+      </ul>
+      <div class="cta-row">
+        <button class="btn" data-early>Get early access</button>
+        <a class="btn ghost" href="#faq">Common questions</a>
+      </div>
+    </div>
+    <div class="aic" id="aic" aria-label="Example AI quote draft">
+      <div class="top"><span>Request from Dana R.</span><span>3 photos</span></div>
+      <div class="shots" aria-hidden="true"><div class="shot"></div><div class="shot"></div><div class="shot"></div></div>
+      <div class="note">"Driveway and the front of the house are green. Back fence too."</div>
+      <button class="btn ai-go" id="aigo" type="button">Draft quote with AI</button>
+      <div class="status" id="aist" aria-live="polite"></div>
+      <div class="sk"></div><div class="sk" style="width:60%"></div>
+      <div class="lines">
+        <div class="ln"><span>Driveway and walkways<small>About 850 sq ft at $0.22</small></span><span><b>$187.00</b><em>High</em></span></div>
+        <div class="ln"><span>House soft wash<small>About 1,800 sq ft at $0.18</small></span><span><b>$324.00</b><em>Check size</em></span></div>
+        <div class="ln"><span>Fence cleaning<small>Flat price</small></span><span><b>$120.00</b><em>High</em></span></div>
+      </div>
+      <div class="tot"><span>Total</span><span>$631.00</span></div>
+      <div class="rev">Draft only. Review and edit before sending.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. the difference -->
+<section class="sec" id="difference">
+  <div class="wrap">
+    <div class="head center">
+      <p class="label">The BookRinse difference</p>
+      <h2>One link. One calendar. One invoice.</h2>
+    </div>
+    <div class="ones">
+      <div class="one"><b>One link</b><span>Customers request jobs and approve quotes without calling you.</span></div>
+      <div class="one"><b>One calendar</b><span>Every booked job in one place, with a warning for double bookings.</span></div>
+      <div class="one"><b>One invoice</b><span>Mark the job done and the customer can pay right away.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. type browser -->
+<section class="sec band" id="trades">
+  <div class="wrap">
+    <div class="head">
+      <p class="label">Trades</p>
+      <h2>Starting with pressure washing.</h2>
+      <p class="lead">The same quote, book and pay flow fits any solo service business. Pick a trade to see what is planned.</p>
+    </div>
+    <div class="chips" role="group" aria-label="Filter by trade">
+      <button class="chip" data-f="all" aria-pressed="true">All</button>
+      <button class="chip" data-f="wash" aria-pressed="false">Pressure washing</button>
+      <button class="chip" data-f="lawn" aria-pressed="false">Lawn care</button>
+      <button class="chip" data-f="clean" aria-pressed="false">Cleaning</button>
+    </div>
+    <div class="tlist">
+      <div class="t" data-g="wash"><b>Driveways and walkways</b><span>Priced by the square foot.</span><span class="tag">Launching first</span></div>
+      <div class="t" data-g="wash"><b>House soft wash</b><span>Siding and trim, priced by size.</span><span class="tag">Launching first</span></div>
+      <div class="t" data-g="wash"><b>Decks, fences and roofs</b><span>Mix of per-foot and flat prices.</span><span class="tag">Launching first</span></div>
+      <div class="t" data-g="lawn"><b>Recurring lawn visits</b><span>Weekly or biweekly with rebook reminders.</span><span class="tag">Next</span></div>
+      <div class="t" data-g="lawn"><b>Seasonal cleanups</b><span>One-off jobs with flat-price packages.</span><span class="tag">Next</span></div>
+      <div class="t" data-g="clean"><b>Home cleaning</b><span>Flat-rate packages with add-ons.</span><span class="tag">Next</span></div>
+      <div class="t" data-g="clean"><b>Move-out cleaning</b><span>One-time quotes with photos.</span><span class="tag">Next</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. why different -->
+<section class="sec">
+  <div class="wrap">
+    <div class="head">
+      <p class="label">Why we're different</p>
+      <h2>Simple on purpose.</h2>
+    </div>
+    <div class="grid5">
+      <article class="card"><span class="rule"></span><h3>Built for one person</h3><p>No crews, routes or dispatch boards to set up. Open it, see today, and get to work.</p></article>
+      <article class="card"><span class="rule"></span><h3>Customers book themselves</h3><p>A request link with photos, addresses and preferred days, so you stop trading texts to schedule.</p></article>
+      <article class="card"><span class="rule"></span><h3>Quotes that close</h3><p>Send a clear quote and the customer approves it in one tap. Approval books the date.</p></article>
+      <article class="card"><span class="rule"></span><h3>Your prices, your rules</h3><p>Charge by the square foot, a flat price, or both. Set a minimum job so small stops still pay.</p></article>
+      <article class="card"><span class="rule"></span><h3>Paid before you drive home</h3><p>Mark a job complete and send the invoice. Customers pay online, and you see who still owes you.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 7. media break -->
+<section class="demo">
+  <div class="wrap">
+    <div>
+      <p class="label" style="color:var(--aqua)">See a quote</p>
+      <h2 style="margin-top:14px">What your customer sees.</h2>
+      <p>A clear quote, a proposed date, and one button to approve. No app to download and no phone tag.</p>
+    </div>
+    <div class="phone" id="phone" aria-label="Example quote screen">
+      <div class="screen">
+        <h4 class="pi">Your quote</h4>
+        <div class="row pi"><span>Driveway and walkways<small>850 sq ft at $0.22</small></span><b>$187.00</b></div>
+        <div class="row pi"><span>House soft wash<small>1,800 sq ft at $0.18</small></span><b>$324.00</b></div>
+        <div class="tot pi"><span>Total</span><span>$511.00</span></div>
+        <div class="when pi">Proposed: Thu at 10:00 AM</div>
+        <div class="go pi" id="go">Approve quote and book</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. reviews -->
+<section class="sec">
+  <div class="wrap">
+    <div class="head center">
+      <p class="label">Owner reviews</p>
+      <h2>Be one of our first owners.</h2>
+    </div>
+    <div class="empty">
+      <h3>No reviews yet</h3>
+      <p>BookRinse is in early development. Owner reviews will appear here once real owners have used it, and we will not make any up.</p>
+      <button class="btn dark" data-early>Join early access</button>
+    </div>
+  </div>
+</section>
+
+<!-- 9. two-sided explainer -->
+<section class="sec band" id="how">
+  <div class="wrap">
+    <div class="head">
+      <p class="label">How it works</p>
+      <h2>Two sides, one flow.</h2>
+      <p class="lead">Owners and customers each get a simple view of the same job.</p>
+    </div>
+    <div class="two">
+      <div class="side"><h3>For you</h3><ul><li>See new requests with photos and preferred days.</li><li>Build a quote from your own price list.</li><li>Get a warning before you double book a day.</li><li>Send the invoice when the job is done.</li></ul></div>
+      <div class="side"><h3>For your customers</h3><ul><li>Request a job from your link, no account needed to start.</li><li>Review a clear quote and approve it in one tap.</li><li>See the booked date and time.</li><li>Pay online when the job is finished.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. carousel -->
+<section class="sec">
+  <div class="wrap">
+    <div class="rail-head">
+      <div class="head" style="margin:0">
+        <p class="label">Jobs it quotes</p>
+        <h2>Start with the jobs you do most.</h2>
+      </div>
+      <div class="arrows">
+        <button id="prev" aria-label="Previous jobs">&larr;</button>
+        <button id="next" aria-label="Next jobs">&rarr;</button>
+      </div>
+    </div>
+    <div class="rail" id="rail" tabindex="0" aria-label="Jobs carousel">
+      <article class="rcard"><div class="rimg" style="background:linear-gradient(160deg,#0f4c75,#35b6c8)"><svg viewBox="0 0 270 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"><path d="M20 120 C80 95 130 50 240 24"/><path d="M50 128 C110 105 160 62 262 44" stroke-opacity=".45"/></g></svg></div><div class="rbody"><h3>Driveways</h3><span>Per square foot</span><button class="btn line sm" data-job="drive">See example price</button></div></article>
+      <article class="rcard"><div class="rimg" style="background:linear-gradient(160deg,#3b5b8c,#a9c8ee)"><svg viewBox="0 0 270 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff" fill-opacity=".6"><rect x="70" y="40" width="60" height="70" rx="6"/><path d="M60 42 L100 14 L140 42Z"/></g></svg></div><div class="rbody"><h3>House soft wash</h3><span>Per square foot</span><button class="btn line sm" data-job="house">See example price</button></div></article>
+      <article class="rcard"><div class="rimg" style="background:linear-gradient(160deg,#7a5a2c,#d9b77a)"><svg viewBox="0 0 270 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff" fill-opacity=".55"><rect x="30" y="70" width="210" height="10" rx="3"/><rect x="40" y="86" width="10" height="34"/><rect x="100" y="86" width="10" height="34"/><rect x="160" y="86" width="10" height="34"/><rect x="220" y="86" width="10" height="34"/></g></svg></div><div class="rbody"><h3>Decks and patios</h3><span>Per square foot</span><button class="btn line sm" data-job="deck">See example price</button></div></article>
+      <article class="rcard"><div class="rimg" style="background:linear-gradient(160deg,#4a3f6b,#9a8fc9)"><svg viewBox="0 0 270 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M30 100 L135 30 L240 100Z" fill="#fff" fill-opacity=".55"/></svg></div><div class="rbody"><h3>Roof soft wash</h3><span>Flat price</span><button class="btn line sm" data-job="roof">See example price</button></div></article>
+      <article class="rcard"><div class="rimg" style="background:linear-gradient(160deg,#1f6b4a,#8fcf8a)"><svg viewBox="0 0 270 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="6" stroke-linecap="round"><path d="M30 60 H240"/><path d="M240 60 V100"/></g></svg></div><div class="rbody"><h3>Gutter brightening</h3><span>Flat price</span><button class="btn line sm" data-job="gutter">See example price</button></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 11. ways to work -->
+<section class="sec band">
+  <div class="wrap">
+    <div class="head">
+      <p class="label">Ways to work</p>
+      <h2>Built around how you run your day.</h2>
+    </div>
+    <div class="ways">
+      <article class="way"><div class="art" style="background:linear-gradient(160deg,#0f4c75,#35b6c8)"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="150" cy="62" r="22" fill="#fff" fill-opacity=".8"/><path d="M104 130 C104 98 196 98 196 130Z" fill="#fff" fill-opacity=".8"/></svg></div><div class="body"><span class="tag">Built for this</span><h3>Just me</h3><p>You do the quoting, the work and the billing. This is the main case BookRinse is designed for.</p></div></article>
+      <article class="way"><div class="art" style="background:linear-gradient(160deg,#1f6b4a,#8fcf8a)"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff" fill-opacity=".8"><circle cx="118" cy="62" r="20"/><path d="M76 130 C76 100 160 100 160 130Z"/></g><g fill="#fff" fill-opacity=".5"><circle cx="190" cy="68" r="16"/><path d="M156 130 C156 106 224 106 224 130Z"/></g></svg></div><div class="body"><span class="tag">Planned</span><h3>Me and a helper</h3><p>Book jobs for a helper who works alongside you, without a full dispatch system.</p></div></article>
+      <article class="way"><div class="art" style="background:linear-gradient(160deg,#3b5b8c,#a9c8ee)"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff" fill-opacity=".7"><circle cx="100" cy="70" r="14"/><circle cx="150" cy="62" r="17"/><circle cx="200" cy="70" r="14"/><path d="M76 132 C76 106 124 106 124 132Z"/><path d="M122 132 C122 98 178 98 178 132Z"/><path d="M176 132 C176 106 224 106 224 132Z"/></g></svg></div><div class="body"><span class="tag">Later</span><h3>A small crew</h3><p>If you grow past a few people, larger tools may fit better. We will be honest about where BookRinse stops.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 12. process -->
+<section class="sec">
+  <div class="wrap">
+    <div class="head">
+      <p class="label">The process</p>
+      <h2>From request to paid in five steps.</h2>
+    </div>
+    <ol class="steps">
+      <li class="step"><span class="n">1</span><div><h3>The customer requests a job</h3><p>They pick services, add photos and an address, and choose up to three days that work.</p></div><div class="sic"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="6" width="24" height="28" rx="4" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M14 15h12M14 21h12M14 27h7" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg></div></li>
+      <li class="step"><span class="n">2</span><div><h3>You build the quote</h3><p>Your price list fills in the lines. Adjust anything, add a discount, and pick a date from their choices.</p></div><div class="sic"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 30l4-12 16-12 4 4-12 16z" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg></div></li>
+      <li class="step"><span class="n">3</span><div><h3>They approve it</h3><p>The customer reviews the quote and approves with one tap. No phone tag.</p></div><div class="sic"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 21l8 8 15-17" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></li>
+      <li class="step"><span class="n">4</span><div><h3>The job lands on your calendar</h3><p>Approval books the date. If you already have work that day, BookRinse tells you before you send.</p></div><div class="sic"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="9" width="28" height="25" rx="4" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M6 17h28M13 5v7M27 5v7" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg></div></li>
+      <li class="step"><span class="n">5</span><div><h3>You finish and get paid</h3><p>Mark the job complete and the invoice goes out. Customers can pay online from the same link.</p></div><div class="sic"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="10" width="30" height="20" rx="4" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="20" cy="20" r="4.5" fill="none" stroke="#fff" stroke-width="2.5"/></svg></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- pricing -->
+<section class="sec band" id="pricing">
+  <div class="wrap price">
+    <div>
+      <p class="label">Pricing</p>
+      <h2 style="margin-top:14px">One plan for one person.</h2>
+      <p class="lead" style="margin-top:20px">No per-user fees and no tiers to puzzle over. This is the planned launch price, and early-access owners will help us get it right.</p>
+    </div>
+    <div class="pcard">
+      <p class="label" style="color:var(--aqua)">Solo</p>
+      <p class="amt">$29 <small>/ month, planned</small></p>
+      <ul>
+        <li>Customer request link</li>
+        <li>Quotes with your own price list</li>
+        <li>Calendar with double-booking warnings</li>
+        <li>Invoices and online payments</li>
+      </ul>
+      <button class="btn" data-early>Get early access</button>
+      <p class="pnote">Online payments are processed by Stripe, which charges its own card fees.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 13. need help -->
+<section class="sec">
+  <div class="wrap">
+    <div class="help">
+      <p class="label">Need some help?</p>
+      <h2>Not sure it fits your business?</h2>
+      <p>Tell us how you quote and schedule today and we will tell you honestly whether BookRinse is the right tool.</p>
+      <div class="cta-row" style="justify-content:center;margin-top:6px">
+        <button class="btn" data-early>Enquire</button>
+        <a class="btn line" href="#faq">Check FAQ</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14. faq -->
+<section class="sec band" id="faq">
+  <div class="wrap">
+    <div class="head center">
+      <p class="label">FAQ</p>
+      <h2>Questions, answered.</h2>
+    </div>
+    <div class="faq" id="faq-list">
+      <details><summary>Who is BookRinse for?</summary><p>Solo operators and very small crews: pressure washers first, then lawn care, cleaning and similar home services.</p></details>
+      <details><summary>How does the AI quote work?</summary><p>The customer sends photos and notes with their request. The AI reads them and drafts quote lines using only your price list, and the math is done from your rates. You review, change anything, and send. It is in the prototype now and planned for the first release.</p></details>
+      <details><summary>When does it launch?</summary><p>We are in early development and talking with owners now. Leave your email at the bottom of the page to hear when early access opens.</p></details>
+      <details><summary>How do customers pay?</summary><p>The plan is online card payments through Stripe, plus a way to mark cash or check payments yourself.</p></details>
+      <details><summary>Does it replace tools like Jobber?</summary><p>Not for everyone. If you run several crews and need dispatching and routing, larger tools are built for that. BookRinse is for people who work alone.</p></details>
+      <details data-more hidden><summary>Can I use my own prices?</summary><p>Yes. Set a rate per square foot, flat prices, and a minimum job charge. You can change any line on any quote.</p></details>
+      <details data-more hidden><summary>How accurate is the AI quote?</summary><p>It is a draft, not a final price. Photos cannot show everything, so square footage is an estimate and the draft marks lines it is unsure about. You review and edit before anything is sent.</p></details>
+      <details data-more hidden><summary>Do customers need an account?</summary><p>The plan is for customers to request and approve a job from a link without creating an account first.</p></details>
+    </div>
+    <button class="btn line more" id="more">Load more</button>
+  </div>
+</section>
+
+<!-- 15. closing CTA -->
+<section class="close">
+  <div class="wrap">
+    <h2>Run your jobs from one link.</h2>
+    <p>Stop juggling texts, notes and invoices. Tell us what your business needs and help shape BookRinse.</p>
+    <button class="btn" data-early>Create yours</button>
+    <form class="news" id="news" novalidate>
+      <input type="email" id="email" placeholder="Your email" aria-label="Your email">
+      <button class="btn" type="submit">Subscribe</button>
+    </form>
+    <p class="news-lbl">Get updates on early access.</p>
+  </div>
+</section>
+</main>
+
+<!-- 16. footer -->
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div><a class="logo" href="#top" style="color:#fff;font-size:26px;margin-bottom:12px">BookRinse</a><p>Quotes, bookings and payments for one-person crews.</p></div>
+      <div><h4>Product</h4><a href="#difference">Why BookRinse</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+      <div><h4>Trades</h4><a href="#trades">Pressure washing</a><a href="#trades">Lawn care</a><a href="#trades">Cleaning</a></div>
+      <div><h4>Contact</h4><p>Contact details will be listed at launch.</p></div>
+    </div>
+    <div class="fbot"><span>&copy; 2026 BookRinse. Preview site.</span><span>Built for solo service pros.</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+'use strict';
+var REDUCE=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var RATES = {drive:{n:'Driveway and walkways',r:0.22},house:{n:'House soft wash',r:0.18},deck:{n:'Deck or patio',r:0.35},roof:{n:'Roof soft wash',flat:350},gutter:{n:'Gutter brightening',flat:150}};
+var MIN = 150;
+function money(n){return '$'+Math.round(n).toLocaleString('en-US')}
+(function(){
+  var day=document.getElementById('day'), now=new Date(), i, d, o;
+  for(i=1;i<=10;i++){d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);o=document.createElement('option');o.value=i;o.textContent=d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});day.appendChild(o)}
+})();
+var shown=198, estRaf;
+function setEst(to){
+  var e=document.getElementById('est');
+  if(REDUCE){shown=to;e.textContent=money(to);return}
+  cancelAnimationFrame(estRaf);
+  var from=shown, t0=performance.now();
+  (function f(t){var k=Math.min(1,(t-t0)/500);k=1-Math.pow(1-k,3);shown=from+(to-from)*k;e.textContent=money(shown);if(k<1)estRaf=requestAnimationFrame(f)})(t0);
+}
+function estimate(){
+  var s=RATES[document.getElementById('svc').value], size=document.getElementById('size'), e=document.getElementById('est'), n=document.getElementById('estnote');
+  var sq=Math.max(Number(size.value)||0,0), total, note;
+  if(s.flat){size.disabled=true;total=s.flat;note=s.n+', flat price'}
+  else{size.disabled=false;total=sq*s.r;note=sq.toLocaleString('en-US')+' sq ft at $'+s.r.toFixed(2)+' per sq ft'}
+  if(total>0&&total<MIN){total=MIN;note+=' (minimum job '+money(MIN)+')'}
+  setEst(total>0?total:0);
+  n.textContent=total>0?note:'Enter a size to see an estimate';
+}
+['svc','size'].forEach(function(id){document.getElementById(id).addEventListener('input',estimate)});
+estimate();
+
+var tt;
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(function(){t.hidden=true},4200)}
+var FORM_ENDPOINT=''; /* when hosted on your own site: paste a Formspree (or similar) form URL here and sign-ups are sent there */
+var SIGNUP_EMAIL=''; /* put your email here: sign-ups then open the visitor's mail app addressed to you */
+
+/* trade filter */
+document.querySelectorAll('[data-f]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var f=b.getAttribute('data-f');
+    document.querySelectorAll('[data-f]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    var n=0;document.querySelectorAll('.t').forEach(function(t){var show=(f==='all'||t.getAttribute('data-g')===f);t.hidden=!show;t.classList.remove('popin');if(show&&!REDUCE){t.style.setProperty('--pd',(n++*0.06)+'s');void t.offsetWidth;t.classList.add('popin')}});
+  });
+});
+
+/* carousel */
+var rail=document.getElementById('rail');
+function step(dir){rail.scrollBy({left:dir*286,behavior:'smooth'})}
+document.getElementById('prev').addEventListener('click',function(){step(-1)});
+document.getElementById('next').addEventListener('click',function(){step(1)});
+rail.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();step(1)}else if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+document.querySelectorAll('[data-job]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var sel=document.getElementById('svc'); sel.value=b.getAttribute('data-job'); estimate();
+    document.getElementById('qh').scrollIntoView({behavior:'smooth',block:'center'});
+  });
+});
+
+/* faq load more */
+document.getElementById('more').addEventListener('click',function(){
+  document.querySelectorAll('[data-more]').forEach(function(d){d.hidden=false});
+  this.hidden=true;
+});
+
+/* newsletter + early access (honest: nothing is collected) */
+document.getElementById('news').addEventListener('submit',function(e){e.preventDefault();var v=document.getElementById('email').value.trim();if(!v){document.getElementById('email').focus();return}if(!FORM_ENDPOINT&&SIGNUP_EMAIL&&/^https?:/.test(location.protocol)&&location.hostname.indexOf('claude')<0){FORM_ENDPOINT='https://formsubmit.co/ajax/'+encodeURIComponent(SIGNUP_EMAIL)}
+  if(FORM_ENDPOINT){fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({email:v,_subject:'New BookRinse early access sign-up',source:'bookrinse-site'})}).then(function(r){toast(r.ok?'Thanks! You are on the list.':'Something went wrong. Please try again.');if(r.ok)document.getElementById('email').value=''}).catch(function(){toast('Something went wrong. Please try again.')})}else if(SIGNUP_EMAIL){location.href='mailto:'+SIGNUP_EMAIL+'?subject='+encodeURIComponent('BookRinse early access')+'&body='+encodeURIComponent('Please add me to the list: '+v)}else{toast('Thanks! We will be in touch.')}});
+document.addEventListener('click',function(e){if(e.target.closest('[data-early]')){var em=document.getElementById('email');em.scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'center'});setTimeout(function(){em.focus({preventScroll:true})},500)}});
+
+/* ---------- motion ---------- */
+(function(){
+  var root=document.documentElement; root.classList.add('js');
+  function $(id){return document.getElementById(id)}
+  function clamp(x){return x<0?0:x>1?1:x}
+  function seg(p,a,b){return clamp((p-a)/(b-a))}
+  function ease(t){return t*t*(3-2*t)}
+  var NAV=68;
+
+  /* bubbles */
+  function bubbles(box,n){
+    if(!box||REDUCE)return;
+    for(var i=0;i<n;i++){
+      var b=document.createElement('span'), sz=8+Math.random()*30;
+      b.style.setProperty('--x',(Math.random()*100)+'%');
+      b.style.setProperty('--s',sz+'px');
+      b.style.setProperty('--t',(9+Math.random()*10)+'s');
+      b.style.setProperty('--dl',(-Math.random()*14)+'s');
+      b.style.setProperty('--dx',((Math.random()*80)-40)+'px');
+      box.appendChild(b);
+    }
+  }
+  bubbles($('bub1'),16);
+  var closeSec=document.querySelector('.close');
+  if(closeSec&&!REDUCE){var bb=document.createElement('div');bb.className='bubbles';bb.style.zIndex='0';closeSec.style.position='relative';closeSec.style.overflow='hidden';closeSec.insertBefore(bb,closeSec.firstChild);closeSec.querySelector('.wrap').style.position='relative';closeSec.querySelector('.wrap').style.zIndex='1';bubbles(bb,12)}
+
+  /* headline word split */
+  if(!REDUCE){
+    var h1=$('h1'), idx=0;
+    (function walk(n){
+      [].slice.call(n.childNodes).forEach(function(c){
+        if(c.nodeType===3){
+          var frag=document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach(function(tok){
+            if(!tok)return;
+            if(/^\s+$/.test(tok)){frag.appendChild(document.createTextNode(' '))}
+            else{var sp=document.createElement('span');sp.className='w';sp.style.setProperty('--i',idx++);sp.textContent=tok;frag.appendChild(sp)}
+          });
+          n.replaceChild(frag,c);
+        }else if(c.nodeType===1){walk(c)}
+      });
+    })(h1);
+  }
+
+  /* reveal on scroll */
+  if(!REDUCE&&'IntersectionObserver' in window){
+    var sel='.head,.one,.t,.card,.side,.rcard,.way,.empty,.help,.pcard,.panel,.price>div:first-child,.faq details,.step,.ai .wrap>div:first-child,.rail-head,.demo .wrap>div:first-child';
+    var els=[].slice.call(document.querySelectorAll(sel));
+    root.classList.add('js-rv');
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}});
+    },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    els.forEach(function(el){
+      var sibs=[].slice.call(el.parentNode.children).filter(function(c){return c.className&&c.className.split(' ')[0]===el.className.split(' ')[0]});
+      el.style.setProperty('--rd',((sibs.indexOf(el)%4)*0.09)+'s');
+      el.classList.add('rv'); io.observe(el);
+    });
+  }
+
+  /* phone demo sequence */
+  var phone=$('phone'), go=$('go'), goTimers=[];
+  if(phone){
+    [].slice.call(phone.querySelectorAll('.pi')).forEach(function(el,i){el.style.setProperty('--k',i)});
+    function playPhone(){
+      phone.classList.add('play');
+      goTimers.push(setTimeout(function(){go.classList.add('pulse')},1700));
+      goTimers.push(setTimeout(function(){go.classList.remove('pulse');go.classList.add('done');go.textContent='Approved. Booked Thu at 10:00 AM'},4300));
+    }
+    function resetPhone(){goTimers.forEach(clearTimeout);goTimers=[];phone.classList.remove('play');go.classList.remove('pulse','done');go.textContent='Approve quote and book'}
+    if(REDUCE||!('IntersectionObserver' in window)){phone.classList.add('play')}
+    else{new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)playPhone();else resetPhone()})},{threshold:.55}).observe(phone)}
+  }
+
+  /* AI card sequence */
+  var aic=$('aic'), aigo=$('aigo'), aist=$('aist'), aiT=[];
+  if(aic){
+    var aiParts=[].slice.call(aic.querySelectorAll('.ln,.tot,.rev'));
+    function aiReset(){aiT.forEach(clearTimeout);aiT=[];aic.classList.remove('s1','s2','s3');aiParts.forEach(function(e){e.classList.remove('on')});aist.textContent='';aigo.textContent='Draft quote with AI'}
+    function aiShowAll(){aic.classList.add('s3');aiParts.forEach(function(e){e.classList.add('on')});aigo.textContent='Draft ready'}
+    function aiPlay(){
+      aiReset();
+      aiT.push(setTimeout(function(){aic.classList.add('s1');aigo.textContent='Reading photos...';aist.textContent='Looking at 3 photos and the notes'},500));
+      aiT.push(setTimeout(function(){aic.classList.add('s2');aigo.textContent='Drafting...';aist.textContent='Matching to your price list'},1800));
+      aiT.push(setTimeout(function(){aic.classList.remove('s2');aic.classList.add('s3');aigo.textContent='Draft ready';aist.textContent='Review each line before sending'},3200));
+      aiParts.forEach(function(e,i){aiT.push(setTimeout(function(){e.classList.add('on')},3300+i*380))});
+    }
+    if(REDUCE||!('IntersectionObserver' in window)){aiShowAll()}
+    else{
+      new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)aiPlay();else aiReset()})},{threshold:.5}).observe(aic);
+      aigo.addEventListener('click',aiPlay);
+    }
+  }
+
+  /* scroll driven */
+  var hs=$('hs'), stick=$('stick'), A=$('sceneA'), B=$('sceneB'), drop=$('drop'), rip=$('ripple'), flood=$('flood'), cue=$('cue'), waves=$('waves'), bar=$('bar'), nav=document.querySelector('.nav'), steps=document.querySelector('.steps');
+  var stepLis=steps?[].slice.call(steps.children):[], ticking=false;
+  function hero(){
+    if(REDUCE)return;
+    var r=hs.getBoundingClientRect(), H=stick.offsetHeight, total=hs.offsetHeight-H;
+    var p=total>0?clamp((NAV-r.top)/total):0;
+    var a=ease(seg(p,.10,.32));
+    A.style.opacity=1-a;
+    A.style.transform='translateY('+(-p*40-70*a)+'px) scale('+(1-.04*a)+')';
+    A.style.filter=a>0.02?'blur('+(6*a)+'px)':'none';
+    A.style.pointerEvents=a>.6?'none':'auto';
+    cue.style.opacity=1-seg(p,0,.08);
+    var d=ease(seg(p,.14,.48));
+    drop.style.transform='translateY('+(-0.14*H+d*0.74*H)+'px) scale('+(.7+.3*d)+')';
+    drop.style.opacity=Math.min(seg(p,.08,.18),1-seg(p,.47,.52));
+    var rp=seg(p,.47,.72);
+    rip.style.transform='scale('+(.2+5.2*rp)+')';
+    rip.style.opacity=p>.47?(1-rp)*.9:0;
+    var f=ease(seg(p,.5,.86));
+    flood.style.transform='translateY('+((1-f)*(H+140))+'px)';
+    var b=ease(seg(p,.74,.94));
+    B.style.opacity=b;
+    B.style.transform='translateY('+(34*(1-b))+'px)';
+    B.classList.toggle('show',b>.55);
+    B.style.pointerEvents=b>.9?'auto':'none';
+    waves.style.transform='translateY('+(p*70)+'px)';
+  }
+  function misc(){
+    var y=window.pageYOffset, max=document.documentElement.scrollHeight-window.innerHeight;
+    bar.style.transform='scaleX('+(max>0?clamp(y/max):0)+')';
+    nav.classList.toggle('scrolled',y>8);
+    if(steps){
+      var sr=steps.getBoundingClientRect(), vh=window.innerHeight;
+      steps.style.setProperty('--sp',clamp((vh*.62-sr.top)/sr.height));
+      stepLis.forEach(function(li){var lr=li.getBoundingClientRect();li.classList.toggle('on',lr.top+lr.height*.5<vh*.62)});
+    }
+  }
+  function tick(){ticking=false;hero();misc()}
+  function req(){if(!ticking){ticking=true;requestAnimationFrame(tick)}}
+  window.addEventListener('scroll',req,{passive:true});
+  window.addEventListener('resize',req);
+  tick();
+})();
+</script>
+</body>
+</html>
