@@ -354,6 +354,34 @@ details[open] p{animation:fadeUp .4s ease}
 }
 @media (prefers-reduced-motion:reduce){.aic .sk{display:none}}
 
+/* satellite section */
+.sat{padding:96px 0;background:var(--bg)}
+.sat .wrap{display:grid;grid-template-columns:380px 1fr;gap:56px;align-items:center}
+.sat h2{margin-top:14px}
+.sat .lead{margin-top:18px}
+.sat .chip{background:rgba(166,122,48,.12);border-color:rgba(166,122,48,.4);color:var(--brass)}
+.sat .chip::before{background:var(--brass)}
+.sat ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px;color:var(--muted)}
+.sat li b{color:var(--ink);display:block}
+.satc{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:0 20px 50px rgba(10,31,51,.18)}
+.satc .addr{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--muted);padding:2px 4px 10px}
+.map{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:linear-gradient(135deg,#5c7d52,#6f8f5f 40%,#58774d)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .tag{position:absolute;font-size:11px;font-weight:800;background:#0a1f33;color:#fff;border-radius:99px;padding:3px 9px;white-space:nowrap}
+.satc .res{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.satc .res div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--muted)}
+.satc .res b{display:block;font-family:var(--display);font-size:22px;color:var(--ink)}
+.satc .fine{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+@media (max-width:860px){.sat .wrap{grid-template-columns:1fr}.satc{max-width:420px;order:2}}
+@media (prefers-reduced-motion:no-preference){
+  .map .poly{stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset 1.6s ease .3s}
+  .map .fillp{opacity:0;transition:opacity .8s ease 1.6s}
+  .map .tag{opacity:0;transform:translateY(6px);transition:opacity .5s ease 1.9s,transform .5s ease 1.9s}
+  .satc.in .poly{stroke-dashoffset:0}
+  .satc.in .fillp{opacity:1}
+  .satc.in .tag{opacity:1;transform:none}
+}
+
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:14px 22px;border-radius:14px;font-weight:600;font-size:15px;z-index:50;max-width:92%;box-shadow:0 12px 30px rgba(0,0,0,.3)}
 .toast[hidden]{display:none}
 </style>
@@ -483,6 +511,37 @@ details[open] p{animation:fadeUp .4s ease}
       </div>
       <div class="tot"><span>Total</span><span>$631.00</span></div>
       <div class="rev">Draft only. Review and edit before sending.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Satellite estimate -->
+<section class="sat" id="satellite">
+  <div class="wrap">
+    <div class="satc" id="satc" aria-label="Illustration of a satellite size estimate">
+      <div class="addr"><span>412 Oak Hollow Dr</span><span>Example</span></div>
+      <div class="map" aria-hidden="true">
+        <svg viewBox="0 0 400 300" preserveAspectRatio="none">
+          <rect x="120" y="40" width="170" height="100" rx="4" fill="#b9b2a6"/>
+          <rect x="130" y="50" width="150" height="80" fill="#8c8478"/>
+          <path d="M150 140 L205 140 L205 215 L330 250 L330 280 L150 280 Z" fill="#cfd3d4"/>
+          <path class="fillp" d="M150 140 L205 140 L205 215 L330 250 L330 280 L150 280 Z" fill="rgba(53,182,200,.35)"/>
+          <path class="poly" d="M150 140 L205 140 L205 215 L330 250 L330 280 L150 280 Z" fill="none" stroke="#35b6c8" stroke-width="3" stroke-linejoin="round"/>
+        </svg>
+        <span class="tag" style="left:34%;top:62%">Driveway</span>
+      </div>
+      <div class="res"><div>Driveway<b>about 850 sq ft</b></div><div>Confidence<b>Check size</b></div></div>
+      <p class="fine">Illustration only. Estimates are a starting point you can edit.</p>
+    </div>
+    <div>
+      <span class="chip">Planned</span>
+      <h2>Type an address. Get a starting size.</h2>
+      <p class="lead">BookRinse is being designed to estimate driveway, roof and wall sizes from satellite imagery, so a quote can start before you drive out. You see the outline, confirm or fix the number, and the price follows your own rates.</p>
+      <ul>
+        <li><b>Quote from your phone, not the driveway</b>Pre-fill square footage from the address on the request.</li>
+        <li><b>Always editable</b>Trees and shadows can fool an estimate, so every size can be corrected before it goes out.</li>
+        <li><b>Works with the AI draft</b>Photos and satellite size feed the same draft quote.</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -699,6 +758,7 @@ details[open] p{animation:fadeUp .4s ease}
     <div class="faq" id="faq-list">
       <details><summary>Who is BookRinse for?</summary><p>Solo operators and very small crews: pressure washers first, then lawn care, cleaning and similar home services.</p></details>
       <details><summary>How does the AI quote work?</summary><p>The customer sends photos and notes with their request. The AI reads them and drafts quote lines using only your price list, and the math is done from your rates. You review, change anything, and send. It is in the prototype now and planned for the first release.</p></details>
+      <details><summary>Can it measure a driveway from a satellite?</summary><p>That is planned, not built yet. The idea is to estimate sizes from satellite imagery of the address and pre-fill the quote. Trees, shadows and old imagery can cause errors, so you would always be able to correct the size before sending.</p></details>
       <details><summary>When does it launch?</summary><p>We are in early development and talking with owners now. Leave your email at the bottom of the page to hear when early access opens.</p></details>
       <details><summary>How do customers pay?</summary><p>The plan is online card payments through Stripe, plus a way to mark cash or check payments yourself.</p></details>
       <details><summary>Does it replace tools like Jobber?</summary><p>Not for everyone. If you run several crews and need dispatching and routing, larger tools are built for that. BookRinse is for people who work alone.</p></details>
@@ -854,7 +914,7 @@ document.addEventListener('click',function(e){if(e.target.closest('[data-early]'
 
   /* reveal on scroll */
   if(!REDUCE&&'IntersectionObserver' in window){
-    var sel='.head,.one,.t,.card,.side,.rcard,.way,.empty,.help,.pcard,.panel,.price>div:first-child,.faq details,.step,.ai .wrap>div:first-child,.rail-head,.demo .wrap>div:first-child';
+    var sel='.head,.one,.t,.card,.side,.rcard,.way,.empty,.help,.pcard,.panel,.price>div:first-child,.faq details,.step,.ai .wrap>div:first-child,.satc,.sat .wrap>div:last-child,.rail-head,.demo .wrap>div:first-child';
     var els=[].slice.call(document.querySelectorAll(sel));
     root.classList.add('js-rv');
     var io=new IntersectionObserver(function(es){
